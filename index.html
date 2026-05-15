@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auto-évaluation — Éveil de conscience | Éduquons pour Éradiquer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cream: #F5F0E8; --warm-white: #FDFBF7;
+    --charcoal: #1C1C1C; --charcoal-soft: #2E2E2E; --muted: #7A7469;
+    --border: #DDD8CE; --border-light: #EDE9E0;
+    --brand-green: #1A3A2A; --brand-green-mid: #2D5C3F; --brand-green-light: #EAF2ED;
+    --brand-gold: #C8873A; --brand-gold-light: #FDF5EA; --brand-gold-mid: #E09A4A;
+    --success-bg: #EBF5EE; --success-border: #B8DEC3; --success-text: #1E6035;
+    --warning-bg: #FDF5E6; --warning-border: #F5D98A; --warning-text: #7A4F00;
+    --danger-bg: #FDECEA; --danger-border: #F5B8B3; --danger-text: #8B1A14;
+    --radius: 12px; --radius-sm: 8px; --transition: 0.2s ease;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background-color: var(--cream); color: var(--charcoal); min-height: 100vh; font-size: 16px; line-height: 1.6; }
+
+  /* HEADER */
+  header { background: var(--brand-green); color: var(--warm-white); }
+  .header-top { padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .header-brand-name { font-family: 'DM Serif Display', serif; font-size: 1.6rem; color: var(--warm-white); }
+  .header-brand-sub { font-size: 0.68rem; color: rgba(255,255,255,0.45); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
+  .emergency-pill { background: #8B1A14; color: #fff; font-size: 0.72rem; font-weight: 500; padding: 5px 14px; border-radius: 99px; text-decoration: none; white-space: nowrap; }
+  .header-tagline { padding: 10px 2rem; font-size: 0.75rem; color: rgba(255,255,255,0.45); letter-spacing: 0.04em; display: flex; align-items: center; gap: 10px; }
+  .header-tagline::before { content: ''; width: 6px; height: 6px; background: var(--brand-gold); border-radius: 50%; flex-shrink: 0; }
+
+  /* MAIN */
+  main { max-width: 660px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+  .step { display: none; animation: fadeUp 0.32s ease both; }
+  .step.active { display: block; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+  .eyebrow { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand-gold); margin-bottom: 0.5rem; }
+  h1 { font-family: 'DM Serif Display', serif; font-size: 2.1rem; line-height: 1.2; color: var(--charcoal); margin-bottom: 0.9rem; }
+  h1 em { font-style: italic; color: var(--brand-green); }
+  .lead { font-size: 0.97rem; color: var(--muted); line-height: 1.75; margin-bottom: 1.75rem; text-align: justify; }
+
+  /* NOTICE BOXES */
+  .notice-awareness {
+    background: var(--brand-green-light);
+    border: 1.5px solid #C0D9CA;
+    border-left: 5px solid var(--brand-green);
+    border-radius: var(--radius-sm);
+    padding: 1.1rem 1.3rem;
+    font-size: 0.9rem;
+    color: var(--brand-green);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+    text-align: justify;
+  }
+  .notice-awareness strong { display: block; margin-bottom: 4px; font-size: 0.95rem; }
+
+  .notice-privacy {
+    background: #FFF8E7;
+    border: 1.5px solid #C8873A;
+    border-left: 5px solid #C8873A;
+    border-radius: var(--radius-sm);
+    padding: 1.1rem 1.3rem;
+    font-size: 0.88rem;
+    color: #5A3A00;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+    text-align: justify;
+  }
+  .notice-privacy strong { display: block; margin-bottom: 4px; font-size: 0.92rem; }
+
+  /* DISCLAIMER */
+  .disclaimer { background: #FFF8E7; border: 2px solid #C8873A; border-left: 6px solid #C8873A; border-radius: var(--radius-sm); padding: 1.2rem 1.4rem; font-size: 0.93rem; color: #5A3A00; line-height: 1.75; text-align: justify; margin-bottom: 1rem; }
+  .disclaimer strong { color: #8B1A14; font-weight: 700; }
+  .num-urgence { display: inline-block; background: #8B1A14; color: #fff; font-weight: 700; padding: 1px 9px; border-radius: 5px; }
+  .num-sos { display: inline-block; background: #1A3A2A; color: #fff; font-weight: 700; padding: 1px 9px; border-radius: 5px; }
+
+  /* PROGRESS */
+  .progress-wrap { margin-bottom: 1.75rem; }
+  .progress-meta { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--muted); margin-bottom: 7px; }
+  .progress-track { height: 3px; background: var(--border); border-radius: 99px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 99px; background: var(--brand-green); transition: width 0.4s ease; width: 0%; }
+
+  /* SECTION LABEL */
+  .section-label { font-size: 0.67rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand-gold); padding: 1.6rem 0 0.55rem; border-top: 1px solid var(--border-light); margin-top: 0.25rem; }
+  .section-label:first-child { border-top: none; padding-top: 0; }
+
+  /* QUESTION CARD */
+  .q-card { background: var(--warm-white); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 0.95rem 1.2rem; margin-bottom: 8px; cursor: pointer; display: flex; align-items: flex-start; gap: 11px; transition: border-color var(--transition), background var(--transition), box-shadow var(--transition); }
+  .q-card:hover { border-color: var(--brand-green-mid); background: #F7FBF8; box-shadow: 0 2px 6px rgba(26,58,42,0.06); }
+  .q-card.checked { border-color: var(--brand-green); background: var(--brand-green-light); }
+  .q-checkbox-wrap { flex-shrink: 0; margin-top: 1px; }
+  .q-checkbox { width: 20px; height: 20px; border-radius: 5px; border: 2px solid var(--border); background: var(--warm-white); display: flex; align-items: center; justify-content: center; transition: all var(--transition); pointer-events: none; font-size: 12px; color: #fff; font-weight: 700; }
+  .q-card:hover .q-checkbox { border-color: var(--brand-green-mid); }
+  .q-card.checked .q-checkbox { border-color: var(--brand-green); background: var(--brand-green); }
+  .q-text { font-size: 0.9rem; color: var(--charcoal-soft); line-height: 1.55; text-align: justify; flex: 1; user-select: none; }
+  .q-note { font-size: 0.77rem; color: var(--muted); font-style: italic; margin-bottom: 1.4rem; }
+
+  /* NAV */
+  .nav-row { display: flex; gap: 10px; margin-top: 2rem; flex-wrap: wrap; }
+  .btn { padding: 11px 20px; border-radius: var(--radius-sm); font-size: 0.88rem; font-family: 'DM Sans', sans-serif; cursor: pointer; font-weight: 400; transition: all var(--transition); border: 1px solid var(--border); background: var(--warm-white); color: var(--charcoal); }
+  .btn:hover { background: var(--cream); }
+  .btn.primary { flex: 1; background: var(--brand-green); color: #fff; border-color: var(--brand-green); font-weight: 500; }
+  .btn.primary:hover { background: var(--brand-green-mid); }
+  .btn.btn-help { flex: 1; background: var(--brand-gold); color: #fff; border-color: var(--brand-gold); font-weight: 600; font-size: 0.86rem; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .btn.btn-help:hover { background: var(--brand-gold-mid); }
+
+  /* GENRE */
+  .genre-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1.5rem; }
+  .genre-card { background: var(--warm-white); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 1.3rem 1rem; cursor: pointer; text-align: center; transition: all var(--transition); position: relative; }
+  .genre-card:hover { border-color: var(--brand-green-mid); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+  .genre-card.selected { border-color: var(--brand-green); background: var(--brand-green-light); }
+  .genre-icon { font-size: 1.7rem; margin-bottom: 0.4rem; }
+  .genre-label { font-size: 0.88rem; font-weight: 500; color: var(--charcoal); }
+  .genre-check { position: absolute; top: 9px; right: 9px; width: 19px; height: 19px; border-radius: 50%; background: var(--brand-green); color: #fff; font-size: 10px; font-weight: 700; display: none; align-items: center; justify-content: center; }
+  .genre-card.selected .genre-check { display: flex; }
+
+  /* FEEDBACK */
+  .feedback-question { background: var(--warm-white); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 1.3rem 1.4rem; margin-bottom: 1.1rem; }
+  .fq-label { font-size: 0.94rem; font-weight: 500; color: var(--charcoal); margin-bottom: 1rem; line-height: 1.5; }
+  .fq-radio-row { display: flex; gap: 9px; }
+  .fq-radio { flex: 1; padding: 10px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; text-align: center; font-size: 0.86rem; color: var(--charcoal); background: var(--warm-white); transition: all var(--transition); }
+  .fq-radio:hover { border-color: var(--brand-green-mid); background: var(--brand-green-light); }
+  .fq-radio.selected { border-color: var(--brand-green); background: var(--brand-green-light); font-weight: 600; color: var(--brand-green); }
+  .fq-suggestions { display: none; margin-top: 1rem; }
+  .fq-suggestions.visible { display: block; }
+  .fq-suggestions label { font-size: 0.8rem; color: var(--muted); display: block; margin-bottom: 6px; }
+  .fq-textarea { width: 100%; border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 0.7rem 0.95rem; font-family: 'DM Sans', sans-serif; font-size: 0.87rem; color: var(--charcoal); background: var(--cream); resize: vertical; min-height: 90px; outline: none; line-height: 1.6; transition: border-color 0.2s, background 0.2s; }
+  .fq-textarea:focus { border-color: var(--brand-green); background: var(--warm-white); }
+  .fq-textarea::placeholder { color: var(--muted); }
+
+  /* RESULT */
+  .result-section-title { font-size: 0.67rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding: 1.5rem 0 0.55rem; border-top: 1px solid var(--border-light); margin-top: 0.25rem; }
+  .result-section-title:first-of-type { border-top: none; padding-top: 0; }
+  .result-card { border-radius: var(--radius); padding: 1.5rem; margin-bottom: 8px; border: 1px solid; }
+  .result-card.low  { background: var(--success-bg); border-color: var(--success-border); }
+  .result-card.med  { background: var(--warning-bg); border-color: var(--warning-border); }
+  .result-card.high { background: var(--danger-bg);  border-color: var(--danger-border); }
+  .result-tag { display: inline-block; font-size: 0.67rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 10px; border-radius: 99px; margin-bottom: 0.55rem; }
+  .result-card.low  .result-tag { background: var(--success-border); color: var(--success-text); }
+  .result-card.med  .result-tag { background: var(--warning-border); color: var(--warning-text); }
+  .result-card.high .result-tag { background: var(--danger-border);  color: var(--danger-text); }
+  .result-title-text { font-family: 'DM Serif Display', serif; font-size: 1.2rem; line-height: 1.3; margin-bottom: 0.55rem; }
+  .result-card.low  .result-title-text { color: var(--success-text); }
+  .result-card.med  .result-title-text { color: var(--warning-text); }
+  .result-card.high .result-title-text { color: var(--danger-text); }
+  .result-body { font-size: 0.86rem; line-height: 1.7; text-align: justify; }
+  .result-card.low  .result-body { color: var(--success-text); }
+  .result-card.med  .result-body { color: var(--warning-text); }
+  .result-card.high .result-body { color: var(--danger-text); }
+
+  .score-strip { display: flex; align-items: center; gap: 1rem; background: var(--warm-white); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.2rem; margin-bottom: 1rem; }
+  .score-num { font-family: 'DM Serif Display', serif; font-size: 2.2rem; line-height: 1; color: var(--charcoal); }
+  .score-denom { font-size: 0.85rem; color: var(--muted); }
+  .score-bar-wrap { flex: 1; }
+  .score-bar-label { font-size: 0.74rem; color: var(--muted); margin-bottom: 5px; }
+  .score-bar-track { height: 4px; background: var(--border); border-radius: 99px; overflow: hidden; }
+  .score-bar-fill { height: 100%; border-radius: 99px; transition: width 0.6s ease 0.2s; }
+
+  /* CONTACT STRIPS */
+  .contact-strip { background: var(--brand-green); color: var(--warm-white); border-radius: var(--radius); padding: 1.2rem 1.4rem; display: flex; align-items: center; gap: 1rem; margin-bottom: 9px; }
+  .contact-icon { width: 38px; height: 38px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+  .contact-details { font-size: 0.83rem; line-height: 1.5; }
+  .contact-details strong { display: block; font-size: 0.97rem; font-weight: 700; margin-bottom: 2px; }
+  .contact-details a { color: #A8D4B8; text-decoration: none; }
+  .contact-details a:hover { text-decoration: underline; }
+  .contact-strip-secondary { background: var(--warm-white); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.95rem 1.2rem; display: flex; align-items: center; gap: 1rem; margin-bottom: 9px; }
+  .contact-strip-secondary .contact-icon { background: var(--brand-green-light); font-size: 16px; }
+  .contact-strip-secondary .contact-details { font-size: 0.8rem; color: var(--muted); }
+  .contact-strip-secondary .contact-details strong { color: var(--charcoal-soft); font-size: 0.85rem; }
+  .contact-strip-secondary .contact-details a { color: var(--brand-green-mid); }
+
+  /* HELP MODAL OVERLAY */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 1000; align-items: center; justify-content: center; padding: 1.5rem; }
+  .modal-overlay.open { display: flex; }
+  .modal-box { background: var(--warm-white); border-radius: var(--radius); max-width: 500px; width: 100%; padding: 2rem 1.8rem 1.5rem; box-shadow: 0 20px 60px rgba(0,0,0,0.25); animation: fadeUp 0.25s ease both; position: relative; }
+  .modal-close { position: absolute; top: 1rem; right: 1rem; background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--muted); line-height: 1; }
+  .modal-close:hover { color: var(--charcoal); }
+  .modal-title { font-family: 'DM Serif Display', serif; font-size: 1.4rem; color: var(--charcoal); margin-bottom: 0.4rem; }
+  .modal-subtitle { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.5rem; line-height: 1.6; }
+  .modal-options { display: flex; flex-direction: column; gap: 10px; }
+  .modal-option { display: flex; align-items: center; gap: 1rem; background: var(--cream); border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 1rem 1.1rem; text-decoration: none; color: var(--charcoal); transition: all var(--transition); cursor: pointer; }
+  .modal-option:hover { border-color: var(--brand-green-mid); background: var(--brand-green-light); }
+  .modal-option-icon { font-size: 1.4rem; flex-shrink: 0; }
+  .modal-option-text strong { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 2px; }
+  .modal-option-text span { font-size: 0.78rem; color: var(--muted); }
+  .modal-divider { text-align: center; font-size: 0.75rem; color: var(--muted); margin: 0.5rem 0; letter-spacing: 0.05em; text-transform: uppercase; }
+
+  footer { background: var(--brand-green); color: rgba(255,255,255,0.4); text-align: center; padding: 20px 24px; font-size: 0.72rem; letter-spacing: 0.03em; line-height: 1.8; }
+  footer strong { color: rgba(255,255,255,0.95); font-size: 1rem; font-weight: 700; }
+
+  @media (max-width: 500px) {
+    main { padding: 2rem 1rem 3rem; }
+    h1 { font-size: 1.7rem; }
+    .genre-grid { grid-template-columns: 1fr 1fr; }
+    .nav-row { flex-direction: column; }
+    .btn { width: 100%; text-align: center; justify-content: center; }
+    .modal-box { padding: 1.5rem 1.2rem 1.2rem; }
+  }
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    header, footer, .nav-row, .modal-overlay { display: none !important; }
+    body { background: #fff !important; }
+    main { padding: 1rem !important; }
+    .step { display: none !important; }
+    #step-result { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MODAL AIDE -->
+<div class="modal-overlay" id="help-modal" onclick="closeHelpModal(event)">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="document.getElementById('help-modal').classList.remove('open')" aria-label="Fermer">✕</button>
+    <div class="modal-title">Demander de l'aide</div>
+    <div class="modal-subtitle">Vous n'êtes pas seul·e. Choisissez comment vous souhaitez être accompagné·e :</div>
+    <div class="modal-options">
+      <a class="modal-option" href="mailto:chargedeprojet2@pia-calgary.ca">
+        <div class="modal-option-icon">✉️</div>
+        <div class="modal-option-text">
+          <strong>Écrire au PIA par courriel</strong>
+          <span>chargedeprojet2@pia-calgary.ca — Réponse confidentielle en français</span>
+        </div>
+      </a>
+      <a class="modal-option" href="tel:4039786003">
+        <div class="modal-option-icon">📱</div>
+        <div class="modal-option-text">
+          <strong>Cellulaire PIA</strong>
+          <span>(403) 978-6003 — Gratuit · Confidentiel · En français</span>
+        </div>
+      </a>
+      <a class="modal-option" href="tel:4036120247">
+        <div class="modal-option-icon">🩺</div>
+        <div class="modal-option-text">
+          <strong>Counselling PIA</strong>
+          <span>(403) 612-0247 — Gratuit · Confidentiel · En français</span>
+        </div>
+      </a>
+      <div class="modal-divider">lignes d'écoute et d'urgence</div>
+      <a class="modal-option" href="tel:18005679699">
+        <div class="modal-option-icon">💚</div>
+        <div class="modal-option-text">
+          <strong>TAO TEL-AIDE — 1 800 567-9699</strong>
+          <span>Ligne d'écoute empathique, gratuite et confidentielle</span>
+        </div>
+      </a>
+      <a class="modal-option" href="tel:18003639010" style="border-color: var(--danger-border); background: var(--danger-bg);">
+        <div class="modal-option-icon">🆘</div>
+        <div class="modal-option-text">
+          <strong style="color: var(--danger-text);">SOS Violence — 1 800 363-9010</strong>
+          <span>Aide confidentielle et gratuite, 24h/7j</span>
+        </div>
+      </a>
+      <a class="modal-option" href="http://pia-calgary.ca" target="_blank" style="border-color: var(--border);">
+        <div class="modal-option-icon">🌐</div>
+        <div class="modal-option-text">
+          <strong>Visiter le site du PIA</strong>
+          <span>pia-calgary.ca — Ressources, services et informations</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="header-top">
+    <div class="header-brand">
+      <div class="header-brand-name">Éduquons pour Éradiquer</div>
+      <div class="header-brand-sub">Portail de l'Immigrant Association · Calgary</div>
+    </div>
+    <a class="emergency-pill" href="tel:911">&#9888; Urgence : 911</a>
+  </div>
+  <div class="header-tagline">Auto-évaluation · Éveil de conscience contre la violence · Gratuit · Confidentiel · En français</div>
+</header>
+
+<main>
+
+  <!-- ÉTAPE 1 : INTRO -->
+  <div class="step active" id="step-intro">
+    <p class="eyebrow">Auto-évaluation · Étape 1 sur 4</p>
+    <h1>Un outil d'<em>éveil de conscience</em></h1>
+    <p class="lead">Ce questionnaire réunit en un seul formulaire toutes les situations liées à la violence — qu'elle soit vécue ou exercée. Vous répondrez à l'ensemble des questions en cochant celles qui s'appliquent à votre vécu.</p>
+
+    <div class="notice-awareness">
+      <strong>🌿 Ce formulaire n'est pas un diagnostic clinique</strong>
+      Il s'agit d'un outil d'éveil de conscience contre la violence. Son objectif est de vous inviter à réfléchir sur certaines dynamiques relationnelles, et non de poser un jugement ou un diagnostic médical ou professionnel. Toute situation qui vous préoccupe mérite d'être explorée avec un·e intervenant·e qualifié·e.
+    </div>
+
+    <div class="notice-privacy">
+      <strong>🔒 Confidentialité et utilisation des données</strong>
+      Aucune information confidentielle (nom, prénom, identifiant personnel) ne sera collectée dans ce formulaire. Les réponses données seront utilisées <strong>strictement dans le cadre du projet Éduquons pour Éradiquer</strong> et ne seront transmises à aucune autre personne ou organisation.
+    </div>
+
+    <div class="disclaimer">
+      <strong>⚠ Situation d'urgence ?</strong><br>
+      Si vous êtes en danger immédiat, composez le <span class="num-urgence">911</span>.
+      Pour une aide confidentielle et gratuite, contactez SOS Violence au <span class="num-sos">1 800 363-9010</span> (24h/7j).
+    </div>
+
+    <div class="contact-strip-secondary" style="margin-bottom:9px;">
+      <div class="contact-icon">💚</div>
+      <div class="contact-details">
+        <strong>Besoin de parler et d'être écouté·e ?</strong>
+        La ligne d'écoute empathique <strong>TAO TEL-AIDE</strong> vous offre un espace confidentiel pour vous exprimer librement, à toute heure, sans jugement.<br>
+        <a href="tel:18005679699">1 800 567-9699</a>
+      </div>
+    </div>
+
+    <div class="contact-strip-secondary" style="margin-bottom:9px;">
+      <div class="contact-icon">🩺</div>
+      <div class="contact-details">
+        <strong>Besoin d'un accompagnement professionnel ?</strong>
+        Le service <strong>Counselling du PIA</strong> vous propose un suivi gratuit, confidentiel et en français avec des professionnel·le·s qualifié·e·s.<br>
+        <a href="tel:4036120247">(403) 612-0247</a>
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn btn-help" onclick="document.getElementById('help-modal').classList.add('open')">🤝 Demander de l'aide</button>
+      <button class="btn primary" onclick="showStep('step-questions')">Commencer →</button>
+    </div>
+  </div>
+
+  <!-- ÉTAPE 2 : QUESTIONS -->
+  <div class="step" id="step-questions">
+    <p class="eyebrow">Questionnaire · Étape 2 sur 4</p>
+    <h1 style="font-size:1.7rem;margin-bottom:0.6rem;">Situations et <em>comportements</em></h1>
+    <p class="lead" style="margin-bottom:0.5rem;">Cochez toutes les situations qui vous correspondent — que vous les viviez ou que vous les exerciez. Toutes les questions sont facultatives.</p>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="progress-label">0 cochée(s)</span>
+        <span id="progress-pct">0 %</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+
+    <p class="q-note">Les questions couvrent les deux perspectives : ce que vous vivez <em>et</em> ce que vous faites vivre à votre partenaire.</p>
+
+    <div id="questions-list"></div>
+
+    <!-- SITUATIONS NON MENTIONNÉES -->
+    <div class="section-label" style="margin-top:1.5rem;">Situations non mentionnées ci-dessus</div>
+    <p class="q-note" style="margin-top:0.4rem;">Si vous avez vécu ou infligé des situations de violence qui n'ont pas été abordées dans les questions précédentes, vous pouvez les décrire ici. Ces informations sont facultatives et confidentielles.</p>
+
+    <div class="feedback-question" style="margin-bottom:0.85rem;">
+      <div class="fq-label">🫂 Situations <strong>vécues (victime)</strong> non mentionnées :<br>
+        <span style="font-size:0.8rem;font-weight:400;color:var(--muted);">Des situations que vous avez subies et qui ne figurent pas dans les questions ci-dessus.</span>
+      </div>
+      <textarea class="fq-textarea" id="extra-victime" placeholder="Décrivez ici les situations de violence vécues qui n'ont pas été abordées…"></textarea>
+    </div>
+
+    <div class="feedback-question">
+      <div class="fq-label">⚠️ Situations <strong>infligées (auteur·e)</strong> non mentionnées :<br>
+        <span style="font-size:0.8rem;font-weight:400;color:var(--muted);">Des comportements que vous avez exercés et qui ne figurent pas dans les questions ci-dessus.</span>
+      </div>
+      <textarea class="fq-textarea" id="extra-auteur" placeholder="Décrivez ici les comportements violents ou contrôlants que vous avez exercés et qui n'ont pas été abordés…"></textarea>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn" onclick="showStep('step-intro')">← Retour</button>
+      <button class="btn btn-help" onclick="document.getElementById('help-modal').classList.add('open')">🤝 Besoin d'aide ?</button>
+      <button class="btn primary" onclick="showStep('step-genre')">Continuer →</button>
+    </div>
+  </div>
+
+  <!-- ÉTAPE 3 : GENRE -->
+  <div class="step" id="step-genre">
+    <p class="eyebrow">Profil · Étape 3 sur 4</p>
+    <h1 style="font-size:1.7rem;margin-bottom:0.6rem;">Votre <em>identité</em></h1>
+    <p class="lead">Cette information est facultative et confidentielle. Elle nous aide à mieux comprendre les dynamiques et à adapter nos ressources pour les personnes que nous accompagnons.</p>
+
+    <div class="genre-grid">
+      <div class="genre-card" data-genre="femme" onclick="selectGenre(this)">
+        <div class="genre-check">✓</div>
+        <div class="genre-icon">♀</div>
+        <div class="genre-label">Femme</div>
+      </div>
+      <div class="genre-card" data-genre="homme" onclick="selectGenre(this)">
+        <div class="genre-check">✓</div>
+        <div class="genre-icon">♂</div>
+        <div class="genre-label">Homme</div>
+      </div>
+      <div class="genre-card" data-genre="non-binaire" onclick="selectGenre(this)">
+        <div class="genre-check">✓</div>
+        <div class="genre-icon">⚧</div>
+        <div class="genre-label">Non-binaire / autre</div>
+      </div>
+      <div class="genre-card" data-genre="no-answer" onclick="selectGenre(this)">
+        <div class="genre-check">✓</div>
+        <div class="genre-icon">🔒</div>
+        <div class="genre-label">Préfère ne pas répondre</div>
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn" onclick="showStep('step-questions')">← Retour</button>
+      <button class="btn primary" onclick="showStep('step-feedback')">Continuer →</button>
+    </div>
+  </div>
+
+  <!-- ÉTAPE 4 : FEEDBACK -->
+  <div class="step" id="step-feedback">
+    <p class="eyebrow">Retour · Étape 4 sur 4</p>
+    <h1 style="font-size:1.7rem;margin-bottom:0.6rem;">Votre <em>avis</em> nous importe</h1>
+    <p class="lead">Avant de voir votre résultat, aidez-nous à améliorer ce questionnaire. Vos réponses sont anonymes et confidentielles.</p>
+
+    <div class="feedback-question">
+      <div class="fq-label">Selon vous, ce questionnaire couvre-t-il toutes les situations importantes liées à la violence dans une relation ?</div>
+      <div class="fq-radio-row">
+        <div class="fq-radio" id="fb-oui" onclick="selectFeedback('oui')">👍 Oui, c'est complet</div>
+        <div class="fq-radio" id="fb-non" onclick="selectFeedback('non')">💡 Non, il manque des éléments</div>
+      </div>
+      <div class="fq-suggestions" id="fb-suggestions">
+        <label for="fb-textarea">Quelles situations ou questions pensez-vous qu'il faudrait ajouter ? (facultatif)</label>
+        <textarea class="fq-textarea" id="fb-textarea" placeholder="Décrivez les situations ou thèmes qui vous semblent manquants…"></textarea>
+      </div>
+    </div>
+
+    <div class="feedback-question">
+      <div class="fq-label">Avez-vous d'autres commentaires ou suggestions pour améliorer ce questionnaire ?</div>
+      <textarea class="fq-textarea" id="fb-comments" placeholder="Vos commentaires sont les bienvenus…"></textarea>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn" onclick="showStep('step-genre')">← Retour</button>
+      <button class="btn primary" onclick="showResult()">Voir mon résultat →</button>
+    </div>
+  </div>
+
+  <!-- ÉTAPE 5 : RÉSULTAT -->
+  <div class="step" id="step-result">
+    <p class="eyebrow">Résultat</p>
+    <h1 style="font-size:1.7rem;margin-bottom:0.5rem;">Ce que vos réponses <em>révèlent</em></h1>
+    <p class="lead" style="margin-bottom:1.1rem;"><span id="total-checked">0</span> situation(s) cochée(s) sur <span id="total-questions">0</span> indicateurs :</p>
+
+    <div class="score-strip">
+      <div>
+        <div class="score-num" id="result-score">0</div>
+        <div class="score-denom">réponse(s) cochée(s)</div>
+      </div>
+      <div class="score-bar-wrap">
+        <div class="score-bar-label" id="score-bar-label">sur 0 indicateurs</div>
+        <div class="score-bar-track"><div class="score-bar-fill" id="score-bar-fill" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <div id="send-banner" style="display:none; border:1.5px solid; border-radius:8px; padding:0.9rem 1.1rem; font-size:0.88rem; margin-bottom:1rem; font-weight:500;"></div>
+
+    <div class="result-section-title">Sur le plan de la victime</div>
+    <div id="result-victime"></div>
+
+    <div class="result-section-title" style="margin-top:0.5rem;">Sur le plan de l'auteur·e</div>
+    <div id="result-auteur"></div>
+
+    <div style="margin-top:1.5rem;">
+      <div class="contact-strip">
+        <div class="contact-icon">🌿</div>
+        <div class="contact-details">
+          <strong>Projet Éduquons pour Éradiquer — PIA Calgary</strong>
+          Gratuit · Confidentiel · En français<br>
+          Zahrat el islam Tebbal : <a href="tel:4036680299">(403) 668-0299</a> · <a href="mailto:coordination.femme@pia-calgary.ca">coordination.femme@pia-calgary.ca</a><br>
+          Styve Hermane Simo Yomi : <a href="tel:4036680299">(403) 668-0299</a> · <a href="mailto:chargedeprojet2@pia-calgary.ca">chargedeprojet2@pia-calgary.ca</a><br>
+          Cel. PIA : <a href="tel:4039786003">(403) 978-6003</a>
+        </div>
+      </div>
+      <div class="contact-strip-secondary">
+        <div class="contact-icon">💚</div>
+        <div class="contact-details">
+          <strong>Besoin de parler et d'être écouté·e en toute confidentialité ?</strong>
+          Le centre d'écoute empathique <strong>TAO TEL-AIDE</strong> est disponible gratuitement, à toute heure, pour vous offrir un espace d'expression bienveillant et sans jugement.<br>
+          <a href="tel:18005679699">1 800 567-9699</a>
+        </div>
+      </div>
+      <div class="contact-strip-secondary">
+        <div class="contact-icon">🩺</div>
+        <div class="contact-details">
+          <strong>Besoin de parler à des professionnel·le·s et vous faire accompagner gratuitement ?</strong>
+          Contactez le service <strong>Counselling du PIA</strong> — suivi gratuit, confidentiel et en français avec des intervenant·e·s qualifié·e·s.<br>
+          <a href="tel:4036120247">(403) 612-0247</a>
+        </div>
+      </div>
+      <div class="contact-strip-secondary">
+        <div class="contact-icon">📞</div>
+        <div class="contact-details">
+          <strong>SOS Violence</strong>
+          Aide confidentielle et gratuite, 24h/7j<br>
+          <a href="tel:18003639010">1 800 363-9010</a> · <a href="http://pia-calgary.ca" target="_blank">pia-calgary.ca</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn" onclick="restart()">← Recommencer</button>
+      <button class="btn btn-help" onclick="document.getElementById('help-modal').classList.add('open')">🤝 Demander de l'aide</button>
+      <button class="btn primary" onclick="handlePrint()">🖨 Imprimer</button>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <strong>Éduquons pour Éradiquer</strong> — Portail de l'Immigrant Association (PIA)<br>
+  500, 600 – 6 Avenue SW, Calgary, AB T2P 0S5 · info2@pia-calgary.ca · www.pia-calgary.ca<br>
+  Ce formulaire est un outil d'éveil de conscience contre la violence. Il ne remplace pas un avis professionnel.
+</footer>
+
+<script>
+// ── DONNÉES ─────────────────────────────────────────────────────────────────
+const SECTIONS = [
+  {
+    label: "Contrôle et isolement",
+    questions: [
+      { text: "Je contrôle les sorties, les fréquentations ou les dépenses de mon/ma partenaire.", cat: "auteur" },
+      { text: "Mon/ma partenaire contrôle mes sorties, mes ami·e·s ou mes dépenses.", cat: "victime" },
+      { text: "Je surveille le téléphone, les réseaux sociaux ou les déplacements de mon/ma partenaire sans sa permission.", cat: "auteur" },
+      { text: "Je me sens surveillé·e (téléphone, réseaux, localisation) sans mon consentement.", cat: "victime" },
+      { text: "Je prends seul·e les décisions importantes sans tenir compte de l'avis de mon/ma partenaire.", cat: "auteur" },
+      { text: "Je dois rendre des comptes sur chacun de mes déplacements ou contacts.", cat: "victime" },
+      { text: "J'ai peur des réactions de mon/ma partenaire si j'exprime un désaccord ou refuse quelque chose.", cat: "victime" },
+      { text: "Je me sens isolé·e de ma famille ou de mes ami·e·s depuis que nous sommes ensemble.", cat: "victime" },
+    ]
+  },
+  {
+    label: "Manipulation et culpabilisation",
+    questions: [
+      { text: "J'utilise la manipulation ou la culpabilisation pour obtenir ce que je veux.", cat: "auteur" },
+      { text: "Mon/ma partenaire utilise la manipulation ou la culpabilisation pour obtenir ce qu'il/elle veut.", cat: "victime" },
+      { text: "Je minimise ou nie les faits lorsque mon/ma partenaire soulève un problème de comportement.", cat: "auteur" },
+      { text: "Je tiens mon/ma partenaire responsable de mes propres erreurs et réactions.", cat: "auteur" },
+      { text: "Je me sens responsable des crises de colère ou des comportements de mon/ma partenaire.", cat: "victime" },
+      { text: "Je minimise ou excuse ses comportements blessants pour préserver la paix.", cat: "victime" },
+    ]
+  },
+  {
+    label: "Violence verbale et émotionnelle",
+    questions: [
+      { text: "Il m'arrive de crier, d'insulter ou d'humilier mon/ma partenaire, y compris en public.", cat: "auteur" },
+      { text: "Je suis régulièrement insulté·e, humilié·e ou rabaissé·e par mon/ma partenaire.", cat: "victime" },
+      { text: "Je menace mon/ma partenaire (de partir, d'enlever les enfants, de me faire du mal) pour qu'il/elle cède.", cat: "auteur" },
+    ]
+  },
+  {
+    label: "Violence économique",
+    questions: [
+      { text: "Je contrôle totalement les finances du foyer et empêche mon/ma partenaire d'y accéder librement.", cat: "auteur" },
+      { text: "Mon/ma partenaire contrôle entièrement l'argent et je dois lui demander la permission pour toute dépense.", cat: "victime" },
+      { text: "J'empêche mon/ma partenaire de travailler, d'étudier ou de gérer ses propres finances.", cat: "auteur" },
+      { text: "Mon/ma partenaire m'a empêché·e de travailler, d'étudier ou d'avoir accès à mes propres ressources financières.", cat: "victime" },
+      { text: "J'utilise les finances ou les dettes pour contrôler ou intimider mon/ma partenaire.", cat: "auteur" },
+      { text: "Mon/ma partenaire utilise l'argent ou les dettes pour me contrôler ou me menacer.", cat: "victime" },
+      { text: "Je prends seul·e les décisions financières importantes sans consulter mon/ma partenaire.", cat: "auteur" },
+      { text: "Je n'ai pas accès aux comptes bancaires communs ou je suis tenu·e dans l'ignorance de notre situation financière.", cat: "victime" },
+      { text: "J'ai contracté des dettes au nom de mon/ma partenaire sans son consentement.", cat: "auteur" },
+      { text: "Mon/ma partenaire a contracté des dettes en mon nom sans mon accord, ou a nui à ma cote de crédit.", cat: "victime" },
+    ]
+  },
+  {
+    label: "Violence physique et sexuelle",
+    questions: [
+      { text: "J'ai déjà poussé, saisi, frappé ou retenu physiquement mon/ma partenaire.", cat: "auteur" },
+      { text: "J'ai déjà été poussé·e, saisi·e, frappé·e ou retenu·e physiquement par mon/ma partenaire.", cat: "victime" },
+      { text: "J'insiste ou j'exerce de la pression pour des relations sexuelles malgré un refus.", cat: "auteur" },
+      { text: "J'ai accepté des relations sexuelles par peur des conséquences d'un refus.", cat: "victime" },
+      { text: "Je lance des objets, frappe un mur ou détruis des biens lors d'un conflit.", cat: "auteur" },
+      { text: "J'ai des marques, blessures ou douleurs consécutives à des conflits avec mon/ma partenaire.", cat: "victime" },
+      { text: "J'ai l'impression de ne pas contrôler ma colère dans ma relation.", cat: "auteur" },
+      { text: "J'ai déjà pensé à partir, mais je me suis senti·e incapable de le faire par peur ou dépendance.", cat: "victime" },
+    ]
+  }
+];
+
+const RESULTS = {
+  victime: {
+    low:  { level:"low",  tag:"Aucun signe identifié",      title:"Aucune situation de violence vécue détectée",      body:"Vos réponses n'indiquent pas de violence actuellement dans votre relation. Si quelque chose vous préoccupe, même sans en être certain·e, parler à un·e intervenant·e peut vous aider à y voir plus clair. Nos services sont gratuits, confidentiels et en français." },
+    med:  { level:"med",  tag:"Signaux d'alerte présents",  title:"Certaines situations méritent d'être explorées",   body:"Vous avez identifié plusieurs signaux qui ne doivent pas être minimisés. Même si vous doutez de votre vécu, vous méritez d'être entendu·e et accompagné·e. L'équipe du PIA est là pour vous, sans jugement, en français. Contactez-nous en toute confiance." },
+    high: { level:"high", tag:"Situation préoccupante",     title:"Vous vivez vraisemblablement de la violence",      body:"Vos réponses indiquent une situation de violence — vous n'en êtes pas responsable. Des ressources confidentielles et gratuites existent pour vous aider à vous protéger, planifier votre sécurité et retrouver votre liberté. Contactez le PIA dès aujourd'hui." }
+  },
+  auteur: {
+    low:  { level:"low",  tag:"Aucun comportement identifié",     title:"Aucun comportement violent ou contrôlant détecté",      body:"Vos réponses actuelles n'indiquent pas de comportements violents. Continuez à cultiver une relation fondée sur le respect mutuel et l'égalité. Des ateliers gratuits sur les relations saines sont disponibles via le PIA." },
+    med:  { level:"med",  tag:"Signaux à explorer",               title:"Certains comportements méritent votre attention",       body:"Vous avez identifié quelques comportements qui peuvent blesser votre partenaire. Un entretien confidentiel avec un·e intervenant·e peut vous aider à comprendre leur origine et à changer. Nos services sont gratuits et disponibles en français." },
+    high: { level:"high", tag:"Comportements préoccupants",       title:"Des comportements violents ou contrôlants sont présents", body:"Vos réponses révèlent des comportements qui constituent de la violence. Ce n'est pas une fatalité — ils peuvent changer. Des professionnel·le·s non-jugeant·e·s vous accompagnent au PIA. Contactez-nous : gratuit, confidentiel, en français." }
+  }
+};
+
+// ── ÉTAT ────────────────────────────────────────────────────────────────────
+let checkedSet = new Set();
+let selectedGenre = null;
+
+// ── CONSTRUCTION ────────────────────────────────────────────────────────────
+function buildQuestions() {
+  const list = document.getElementById('questions-list');
+  list.innerHTML = '';
+  let idx = 0;
+  const total = SECTIONS.reduce((n, s) => n + s.questions.length, 0);
+  document.getElementById('total-questions').textContent = total;
+  document.getElementById('score-bar-label').textContent = 'sur ' + total + ' indicateurs';
+
+  SECTIONS.forEach(section => {
+    const lbl = document.createElement('div');
+    lbl.className = 'section-label';
+    lbl.textContent = section.label;
+    list.appendChild(lbl);
+    section.questions.forEach(q => {
+      const i = idx++;
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      card.id = 'card-' + i;
+      card.setAttribute('role', 'checkbox');
+      card.setAttribute('aria-checked', 'false');
+      card.setAttribute('tabindex', '0');
+      card.innerHTML = `<div class="q-checkbox-wrap"><div class="q-checkbox" id="chk-${i}"></div></div><div class="q-text">${q.text}</div>`;
+      card.addEventListener('click', () => toggleAnswer(i, card));
+      card.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggleAnswer(i, card); } });
+      list.appendChild(card);
+    });
+  });
+  updateProgress();
+}
+
+function toggleAnswer(i, card) {
+  if (checkedSet.has(i)) {
+    checkedSet.delete(i);
+    card.classList.remove('checked');
+    card.setAttribute('aria-checked', 'false');
+    document.getElementById('chk-' + i).textContent = '';
+  } else {
+    checkedSet.add(i);
+    card.classList.add('checked');
+    card.setAttribute('aria-checked', 'true');
+    document.getElementById('chk-' + i).textContent = '✓';
+  }
+  updateProgress();
+}
+
+function updateProgress() {
+  const total = SECTIONS.reduce((n, s) => n + s.questions.length, 0);
+  const filled = checkedSet.size;
+  const pct = total > 0 ? Math.round((filled / total) * 100) : 0;
+  document.getElementById('progress-label').textContent = filled + ' cochée(s)';
+  document.getElementById('progress-pct').textContent = pct + ' %';
+  document.getElementById('progress-fill').style.width = pct + '%';
+}
+
+// ── GENRE ───────────────────────────────────────────────────────────────────
+function selectGenre(card) {
+  document.querySelectorAll('.genre-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+  selectedGenre = card.dataset.genre;
+}
+
+// ── FEEDBACK ────────────────────────────────────────────────────────────────
+function selectFeedback(val) {
+  document.getElementById('fb-oui').classList.toggle('selected', val === 'oui');
+  document.getElementById('fb-non').classList.toggle('selected', val === 'non');
+  document.getElementById('fb-suggestions').classList.toggle('visible', val === 'non');
+}
+
+// ── RÉSULTAT ─────────────────────────────────────────────────────────────────
+function showResult() {
+  let idx = 0;
+  let victimeCount = 0, auteurCount = 0;
+  const total = SECTIONS.reduce((n, s) => n + s.questions.length, 0);
+
+  SECTIONS.forEach(section => {
+    section.questions.forEach(q => {
+      const i = idx++;
+      if (checkedSet.has(i)) {
+        if (q.cat === 'victime' || q.cat === 'both') victimeCount++;
+        if (q.cat === 'auteur' || q.cat === 'both') auteurCount++;
+      }
+    });
+  });
+
+  const totalChecked = checkedSet.size;
+  document.getElementById('result-score').textContent = totalChecked;
+  document.getElementById('total-checked').textContent = totalChecked;
+
+  const pct = Math.round((totalChecked / total) * 100);
+  const fill = document.getElementById('score-bar-fill');
+  fill.style.width = '0%';
+  fill.style.background = totalChecked === 0 ? '#2D7A48' : totalChecked <= 5 ? '#B07D00' : '#9B2620';
+  setTimeout(() => { fill.style.width = pct + '%'; }, 100);
+
+  const maxVictime = SECTIONS.reduce((n, s) => n + s.questions.filter(q => q.cat === 'victime' || q.cat === 'both').length, 0);
+  const maxAuteur  = SECTIONS.reduce((n, s) => n + s.questions.filter(q => q.cat === 'auteur'  || q.cat === 'both').length, 0);
+
+  const resVictime = getResult('victime', victimeCount, maxVictime);
+  const resAuteur  = getResult('auteur',  auteurCount,  maxAuteur);
+
+  document.getElementById('result-victime').innerHTML = buildResultCard(resVictime);
+  document.getElementById('result-auteur').innerHTML  = buildResultCard(resAuteur);
+
+  // ── ENVOI FORMSPREE ──────────────────────────────────────────────────────
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('fr-CA') + ' à ' + now.toLocaleTimeString('fr-CA', { hour: '2-digit', minute: '2-digit' });
+
+  // Construire le détail des réponses par section
+  let reponsesTexte = '';
+  let qIdx = 0;
+  SECTIONS.forEach(section => {
+    reponsesTexte += '\n--- ' + section.label + ' ---\n';
+    section.questions.forEach(q => {
+      reponsesTexte += (checkedSet.has(qIdx) ? '[✓] ' : '[ ] ') + q.text + '\n';
+      qIdx++;
+    });
+  });
+
+  const genre = selectedGenre || 'Non précisé';
+  const fbOui = document.getElementById('fb-oui').classList.contains('selected');
+  const fbNon = document.getElementById('fb-non').classList.contains('selected');
+  const fbSuggestions = document.getElementById('fb-textarea').value.trim();
+  const fbComments = document.getElementById('fb-comments').value.trim();
+  const extraVictime = document.getElementById('extra-victime').value.trim();
+  const extraAuteur = document.getElementById('extra-auteur').value.trim();
+
+  const formData = new FormData();
+  formData.append('_subject', 'Nouvelle auto-évaluation PIA — ' + dateStr);
+  formData.append('date_soumission', dateStr);
+  formData.append('genre', genre);
+  formData.append('score_total', totalChecked + ' / ' + total);
+  formData.append('resultat_vecu', resVictime.tag + ' — ' + resVictime.title);
+  formData.append('resultat_comportement', resAuteur.tag + ' — ' + resAuteur.title);
+  formData.append('reponses_detaillees', reponsesTexte);
+  formData.append('situations_vecues_supplementaires', extraVictime || '(aucune)');
+  formData.append('situations_infligees_supplementaires', extraAuteur || '(aucune)');
+  formData.append('questionnaire_complet', fbOui ? 'Oui' : fbNon ? 'Non' : 'Sans réponse');
+  formData.append('suggestions', fbSuggestions || '(aucune)');
+  formData.append('commentaires', fbComments || '(aucun)');
+  formData.append('_replyto', 'chargedeprojet2@pia-calgary.ca');
+
+  showStep('step-result');
+
+  fetch('https://formspree.io/f/mojrnvan', {
+    method: 'POST',
+    headers: { 'Accept': 'application/json' },
+    body: formData
+  }).then(resp => {
+    const banner = document.getElementById('send-banner');
+    if (resp.ok) {
+      banner.style.background = '#EBF5EE';
+      banner.style.borderColor = '#B8DEC3';
+      banner.style.color = '#1E6035';
+      banner.textContent = '✅ Vos réponses ont bien été transmises au PIA.';
+    } else {
+      banner.style.background = '#FDECEA';
+      banner.style.borderColor = '#F5B8B3';
+      banner.style.color = '#8B1A14';
+      banner.textContent = '⚠️ Erreur d\'envoi (code ' + resp.status + '). Veuillez réessayer ou contacter le PIA directement.';
+    }
+    banner.style.display = 'block';
+  }).catch(() => {
+    const banner = document.getElementById('send-banner');
+    banner.style.background = '#FDECEA';
+    banner.style.borderColor = '#F5B8B3';
+    banner.style.color = '#8B1A14';
+    banner.textContent = '⚠️ Connexion impossible. Vérifiez votre connexion internet.';
+    banner.style.display = 'block';
+  });
+}
+
+function getResult(type, count, max) {
+  const r = RESULTS[type];
+  if (count === 0) return r.low;
+  if (count <= Math.ceil(max * 0.35)) return r.med;
+  return r.high;
+}
+
+function buildResultCard(res) {
+  return `<div class="result-card ${res.level}">
+    <span class="result-tag">${res.tag}</span>
+    <div class="result-title-text">${res.title}</div>
+    <div class="result-body">${res.body}</div>
+  </div>`;
+}
+
+// ── MODAL ────────────────────────────────────────────────────────────────────
+function closeHelpModal(event) {
+  if (event.target === document.getElementById('help-modal')) {
+    document.getElementById('help-modal').classList.remove('open');
+  }
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.getElementById('help-modal').classList.remove('open');
+});
+
+// ── NAVIGATION ───────────────────────────────────────────────────────────────
+function showStep(id) {
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function restart() {
+  checkedSet = new Set();
+  selectedGenre = null;
+  buildQuestions();
+  document.querySelectorAll('.genre-card').forEach(c => c.classList.remove('selected'));
+  document.getElementById('fb-oui').classList.remove('selected');
+  document.getElementById('fb-non').classList.remove('selected');
+  document.getElementById('fb-suggestions').classList.remove('visible');
+  document.getElementById('fb-textarea').value = '';
+  document.getElementById('fb-comments').value = '';
+  document.getElementById('extra-victime').value = '';
+  document.getElementById('extra-auteur').value = '';
+  showStep('step-intro');
+}
+
+function handlePrint() { window.print(); }
+
+// ── INIT ─────────────────────────────────────────────────────────────────────
+buildQuestions();
+</script>
+</body>
+</html>
